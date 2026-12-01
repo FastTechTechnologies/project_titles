@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Trade Projects  Titles | Jonathan Mawia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #ff2e88;
+      --orange: #ff7e29;
+      --yellow: #ffd93d;
+      --green: #00d97e;
+      --cyan: #00d4ff;
+      --blue: #4361ee;
+      --purple: #7b2ff7;
+      --magenta: #f107a3;
+      --ink: #0a0a1a;
+    }
+    * { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(135deg, #ffeef8 0%, #e0f7ff 25%, #f0fff4 50%, #fff9e6 75%, #f3e8ff 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 18s ease infinite;
+      padding-bottom: 2rem;
+      min-height: 100vh;
+      color: var(--ink);
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* Hero */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(120deg, #ff2e88 0%, #ff7e29 20%, #ffd93d 40%, #00d97e 60%, #00d4ff 80%, #7b2ff7 100%);
+      background-size: 300% 300%;
+      animation: heroShift 12s ease infinite;
+      color: white;
+      padding: 2.5rem 1.5rem 3rem;
+      border-radius: 0 0 2.5rem 2.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 25px 70px rgba(255,46,136,0.35);
+      overflow: hidden;
+    }
+    @keyframes heroShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-header::after {
+      content: '';
+      position: absolute;
+      bottom: -60%; left: -10%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    .hero-header > * { position: relative; z-index: 1; }
+    .hero-title {
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255,255,255,0.6);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .author-hero {
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 1.2rem;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .author-hero strong { font-weight: 800; }
+    .author-hero a { color: #ffd93d; text-decoration: none; font-weight: 700; }
+    .author-hero a:hover { color: white; text-decoration: underline; }
+
+    /* Filter card */
+    .filter-card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(24px);
+      border-radius: 1.5rem;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: 0 15px 50px rgba(123,47,247,0.18);
+      transition: box-shadow 0.3s;
+    }
+    .filter-card:hover { box-shadow: 0 20px 60px rgba(255,46,136,0.25); }
+
+    /* Inputs */
+    .search-icon {
+      background: linear-gradient(135deg, #ffe0f0, #e0f4ff);
+      border: 2px solid #ffc4e1;
+      border-right: none;
+      color: var(--pink);
+      border-radius: 1rem 0 0 1rem;
+      font-size: 1.1rem;
+    }
+    .search-input {
+      border-left: none;
+      border-radius: 0 1rem 1rem 0;
+      background: rgba(255,255,255,0.95);
+      border: 2px solid #ffc4e1;
+      padding: 0.7rem 1rem;
+      font-weight: 600;
+    }
+    .search-input:focus {
+      background: white;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 0.3rem rgba(255,46,136,0.2);
+    }
+    .form-select {
+      border-radius: 1rem;
+      border: 2px solid #c4e5ff;
+      background-color: rgba(255,255,255,0.95);
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+    .form-select:focus {
+      background: white;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 0.3rem rgba(67,97,238,0.2);
+    }
+    .form-label {
+      color: var(--purple) !important;
+      font-weight: 800 !important;
+      letter-spacing: 1px;
+    }
+
+    /* Reset button */
+    .clear-btn {
+      border-radius: 2rem;
+      padding: 0.6rem 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff2e88 0%, #ff7e29 100%);
+      border: none;
+      color: white;
+      box-shadow: 0 8px 24px rgba(255,46,136,0.45);
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .clear-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(255,126,41,0.55);
+      color: white;
+    }
+
+    /* Counter */
+    .counter-badge {
+      background: linear-gradient(135deg, #00d4ff 0%, #00d97e 100%);
+      color: white;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      padding: 0.55rem 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0,217,126,0.45);
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    /* Legend */
+    .legend-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem; padding: 0.45rem 1.05rem;
+      font-size: 0.76rem; font-weight: 800;
+      color: var(--ink);
+      border: 2px solid rgba(255,255,255,0.95);
+      box-shadow: 0 6px 18px rgba(123,47,247,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .legend-badge:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 26px rgba(255,46,136,0.3);
+    }
+
+    /* Table container */
+    .table-container {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(24px);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(123,47,247,0.18);
+      border: 2px solid rgba(255,255,255,0.95);
+    }
+    .table { margin-bottom: 0; }
+    .table thead th {
+      background: linear-gradient(120deg, #7b2ff7 0%, #f107a3 50%, #ff7e29 100%);
+      background-size: 200% 200%;
+      animation: headerShift 8s ease infinite;
+      color: white;
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border: none;
+      padding: 1.15rem 0.75rem;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    @keyframes headerShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .table tbody td {
+      padding: 0.85rem 0.75rem;
+      vertical-align: middle;
+      font-size: 0.86rem;
+      border-color: #f5f0ff;
+      color: var(--ink);
+    }
+    .table tbody tr { transition: all 0.2s; }
+    .table tbody tr:hover {
+      background: linear-gradient(90deg, #fff0f8 0%, #f0f9ff 50%, #f0fff4 100%);
+      transform: scale(1.003);
+    }
+    .table tbody tr:last-child td { border-bottom: none; }
+
+    /* Category badges - brighter */
+    .badge-category {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.38rem 0.75rem;
+      border-radius: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .cat-web { background: linear-gradient(135deg, #4361ee, #7b2ff7); color: white; }
+    .cat-app { background: linear-gradient(135deg, #00d4ff, #00d97e); color: white; }
+    .cat-hardware { background: linear-gradient(135deg, #ff7e29, #ffd93d); color: var(--ink); }
+    .cat-ai { background: linear-gradient(135deg, #ff2e88, #f107a3); color: white; }
+    .cat-ml { background: linear-gradient(135deg, #7b2ff7, #4361ee); color: white; }
+    .cat-robotics { background: linear-gradient(135deg, #ffd93d, #ff7e29); color: var(--ink); }
+    .badge-fintech-tag {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 2rem;
+      background: linear-gradient(135deg, #00d97e, #00d4ff);
+      color: white;
+      margin-left: 0.3rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,217,126,0.5);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+
+    /* Stack badges */
+    .badge-stack {
+      font-size: 0.63rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f5f0ff, #e0f4ff);
+      color: #4a2f6e;
+      padding: 0.26rem 0.62rem;
+      border-radius: 2rem;
+      margin: 0.12rem;
+      display: inline-block;
+      border: 1.5px solid #e0d4ff;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .badge-stack:hover {
+      background: linear-gradient(135deg, #7b2ff7, #f107a3);
+      color: white;
+      border-color: transparent;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(123,47,247,0.4);
+    }
+
+    .problem-text { color: #4a4578; font-size: 0.83rem; line-height: 1.45; font-weight: 500; }
+    .title-cell { min-width: 180px; font-weight: 800; color: var(--ink); }
+    .stack-cell { min-width: 160px; }
+    .problem-cell { min-width: 220px; }
+    .category-cell { min-width: 130px; }
+
+    /* Row number */
+    .row-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2e88, #7b2ff7);
+      color: white;
+      font-weight: 800;
+      font-size: 0.72rem;
+      box-shadow: 0 5px 15px rgba(255,46,136,0.4);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* Footer */
+    .footer-note {
+      font-size: 0.85rem;
+      color: #4a2f6e;
+      font-weight: 600;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: 0 10px 30px rgba(123,47,247,0.12);
+    }
+    .footer-note .author-name {
+      background: linear-gradient(90deg, #ff2e88, #7b2ff7, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .footer-note a { color: var(--purple); text-decoration: none; font-weight: 700; }
+    .footer-note a:hover { color: var(--pink); text-decoration: underline; }
+
+    /* Mobile cards */
+    .mobile-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.97), rgba(255,240,250,0.97));
+      backdrop-filter: blur(12px);
+      border-radius: 1.2rem;
+      padding: 1.1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 10px 28px rgba(123,47,247,0.15);
+      border: 2px solid rgba(255,255,255,0.95);
+      transition: transform 0.2s;
+    }
+    .mobile-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(255,46,136,0.2); }
+    .mobile-card .title { font-weight: 800; color: var(--ink); font-size: 1rem; margin-bottom: 0.4rem; }
+    .mobile-card .problem {
+      color: #4a4578; font-size: 0.82rem; line-height: 1.45; font-weight: 500;
+      margin-bottom: 0.6rem; padding-left: 0.7rem;
+      border-left: 3px solid var(--pink);
+    }
+
+    /* Empty state */
+    .empty-illu {
+      background: linear-gradient(135deg, #ff2e88, #ffd93d, #00d97e, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-header { padding: 1.8rem 1rem 2.2rem; border-radius: 0 0 1.8rem 1.8rem; }
+      .hero-title { font-size: 1.7rem; }
+      .table tbody td { font-size: 0.78rem; padding: 0.75rem 0.5rem; }
+      .table thead th { font-size: 0.62rem; padding: 0.85rem 0.5rem; }
+      .author-hero { font-size: 0.78rem; }
+    }
+    @media (max-width: 576px) {
+      .table-responsive { display: none; }
+      .mobile-cards { display: block; }
+      .row-num { width: 30px; height: 30px; font-size: 0.66rem; }
+    }
+    @media (min-width: 577px) {
+      .mobile-cards { display: none; }
+      .table-responsive { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero-header">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-7">
+          <h1 class="hero-title display-5 mb-2">
+            <i class="bi bi-rocket-takeoff me-2"></i>KNEC Trade Projects
+          </h1>
+          <p class="lead mb-0 opacity-95 fw-semibold" style="font-size: 1.05rem;">
+            ✨ 280 vibrant project titles · Fintech included · All shown at once
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="author-hero">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-person-badge fs-4" style="color:#ffd93d;"></i>
+              <div>
+                <strong>Authored & Designed by Jonathan Mawia</strong><br>
+                Lecturer (Project Supervisor) · NIBS Technical College<br>
+                <i class="bi bi-telephone-fill me-1"></i><a href="tel:0757177738">0757 177 738</a>
+                <span class="mx-1 opacity-50">|</span>
+                <i class="bi bi-envelope-fill me-1"></i><a href="mailto:jonathan.mawia@nibs.ac.ke">jonathan.mawia@nibs.ac.ke</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Legend -->
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <span class="legend-badge"><i class="bi bi-filetype-php" style="color:#4361ee;"></i> 80 PHP/MySQL</span>
+      <span class="legend-badge"><i class="bi bi-filetype-py" style="color:#ff2e88;"></i> 80 Python</span>
+      <span class="legend-badge"><i class="bi bi-filetype-jsx" style="color:#00d4ff;"></i> 50 React/Node</span>
+      <span class="legend-badge"><i class="bi bi-phone" style="color:#00d97e;"></i> 35 Flutter</span>
+      <span class="legend-badge"><i class="bi bi-cpu" style="color:#ff7e29;"></i> 20 Arduino</span>
+      <span class="legend-badge"><i class="bi bi-robot" style="color:#7b2ff7;"></i> 15 Robotics/AI</span>
+      <span class="legend-badge"><i class="bi bi-cash-coin" style="color:#00d97e;"></i> Fintech</span>
+    </div>
+
+    <!-- Filter Card -->
+    <div class="filter-card p-4 p-md-4 mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-4">
+          <label class="form-label small text-uppercase">🔍 Search</label>
+          <div class="input-group">
+            <span class="input-group-text search-icon"><i class="bi bi-search"></i></span>
+            <input type="text" id="searchInput" class="form-control search-input" placeholder="Title, stack, problem, fintech...">
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <label class="form-label small text-uppercase">📂 Category</label>
+          <select id="categoryFilter" class="form-select">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="col-6 col-md-3 col-lg-3">
+          <label class="form-label small text-uppercase">🛠️ Tech stack</label>
+          <select id="stackFilter" class="form-select">
+            <option value="">All stacks</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-2 col-lg-3 d-flex align-items-center justify-content-md-end gap-3 mt-2 mt-md-0">
+          <button id="resetFilters" class="clear-btn btn btn-sm">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+          </button>
+          <span class="counter-badge ms-auto ms-md-0">
+            <i class="bi bi-collection me-1"></i><span id="resultCount">0</span> projects
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="table-container">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th style="width: 5%;">#</th>
+              <th style="width: 20%;">Project Title</th>
+              <th style="width: 29%;">Problem Solved</th>
+              <th style="width: 32%;">Stack / Languages / Frameworks</th>
+              <th style="width: 14%;">Category</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div class="mobile-cards p-3" id="mobileBody"></div>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="text-center py-5 d-none">
+      <i class="bi bi-emoji-frown display-1 empty-illu"></i>
+      <p class="lead mt-3 fw-bold" style="color: var(--purple);">No projects match your filters.</p>
+      <button class="btn clear-btn mt-2" id="emptyResetBtn">
+        <i class="bi bi-arrow-repeat me-1"></i>Clear filters
+      </button>
+    </div>
+
+    <!-- Footer with author -->
+    <div class="footer-note text-center mt-5 pt-3">
+      <i class="bi bi-stars me-1" style="color:#ffd93d;"></i>
+      <span class="author-name">Authored & Designed by Jonathan Mawia</span><br>
+      <span class="mt-1 d-inline-block">Lecturer (Project Supervisor) · NIBS Technical College</span><br>
+      <span class="d-inline-block mt-1">
+        <i class="bi bi-telephone-fill me-1" style="color:#00d97e;"></i><a href="tel:0757177738">0757 177 738</a>
+        <span class="mx-2 opacity-50">|</span>
+        <i class="bi bi-envelope-fill me-1" style="color:#ff2e88;"></i><a href="mailto:jonathan.mawia@nibs.ac.ke">jonathan.mawia@nibs.ac.ke</a>
+      </span>
+      <div class="mt-3 small opacity-75">280 KNEC trade projects · Built with 💜 for NIBS Technical College</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function() {
+      // ============================================================
+      // 280 PROJECT DATA
+      // ============================================================
+      const projects = [
+        // ==================== 1-80: PHP / MySQL ====================
+        { title: "Student Result Management System", problem: "Manual result processing is slow, error-prone, and delays student feedback.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Hospital Appointment Booking System", problem: "Long queues and phone-based booking cause inefficiency in clinics.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Blood Bank Management System", problem: "Blood donation centres struggle with inventory and donor matching.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Voting System", problem: "Traditional voting is costly, slow, and lacks transparency.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Hotel Reservation System", problem: "Hotels lose bookings due to manual reservation handling.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Bus Reservation System", problem: "Manual ticket booking at bus terminals causes delays and errors.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Digital Library System", problem: "Physical libraries have limited hours and slow cataloguing.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Leave Management System", problem: "Organizations use paper forms for leave requests causing delays.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Event Management System", problem: "Event organizers manage registrations manually causing chaos.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Pharmacy Management System", problem: "Pharmacies struggle with stock expiry and prescription tracking.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Course Registration Portal", problem: "University students queue for hours to register for courses.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Exam Seating Arrangement System", problem: "Schools manually plan exam seating which is error-prone.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Auction System", problem: "Traditional auctions limit participation to physical attendees.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Scholarship Management System", problem: "Manual scholarship applications and approvals cause delays.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Clinic Management System", problem: "Small clinics manage patient records manually, risking data loss.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Examination System", problem: "Traditional exams require physical presence and manual grading.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Lost and Found Portal", problem: "Campuses lack a centralized lost-and-found system.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Employee Payroll System", problem: "Manual payroll leads to salary and tax deduction errors.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Inventory Management System", problem: "Businesses lose track of stock levels causing over/under stocking.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "School Fees Management System", problem: "Schools struggle to track fee payments and balances manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Hostel Allocation System", problem: "Manual hostel room allocation causes conflicts and delays.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Visitor Management System", problem: "Organizations lack digital records of visitors for security.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Job Portal", problem: "Job seekers and employers lack a local matching platform.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Real Estate Listing System", problem: "Property seekers lack a centralized platform to compare listings.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Restaurant Billing System", problem: "Manual billing in restaurants causes errors and slow service.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Vehicle Rental System", problem: "Car rental agencies manage bookings manually, causing double bookings.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Courier Tracking System", problem: "Customers cannot track their parcels in real time.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Banking System", problem: "Basic banking transactions require physical branch visits.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Insurance Management System", problem: "Insurance agents manage policies and claims manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Gym Membership System", problem: "Gyms lose track of member subscriptions and payments.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Library Fines Management", problem: "Librarians manually calculate and track overdue fines.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Student Attendance Portal", problem: "Manual attendance records are easily lost or tampered.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Ticket Booking", problem: "Event ticket sales require physical queues and cash handling.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Doctor Appointment Portal", problem: "Patients cannot easily find available doctors and slots.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Property Rental System", problem: "Landlords and tenants lack a digital rental management platform.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "School Timetable Generator", problem: "Manual timetable creation causes scheduling conflicts.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Employee Attendance System", problem: "Manual staff attendance tracking is slow and inaccurate.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Grocery Store", problem: "Local grocery shops lack an online ordering system.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Blood Donor Matching Portal", problem: "Emergency blood requests take too long to match with donors.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Alumni Management System", problem: "Schools lose contact with alumni and miss fundraising opportunities.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Feedback System", problem: "Organizations lack structured ways to collect and analyze feedback.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Cafeteria Ordering System", problem: "Cafeteria queues waste student and staff time.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Hostel Complaints Portal", problem: "Student complaints get lost in paper-based systems.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Bookstore Management System", problem: "Bookstores struggle to track stock and sales manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Online Quiz System", problem: "Teachers spend hours grading quizzes manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Task Management System", problem: "Teams lose track of tasks and deadlines without a shared platform.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Billing and Invoicing System", problem: "Small businesses create invoices manually, wasting time.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Clinic Queue Management", problem: "Patients wait in overcrowded clinics without organized queues.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "HR Management System", problem: "HR departments manage employee records in scattered spreadsheets.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based" },
+        { title: "Mobile Money Wallet Backend", problem: "Users need a secure backend for mobile money transactions.", stack: ["PHP","MySQL","Laravel","Stripe API"], category: "Web based", fintech: true },
+        { title: "Micro-Loan Management System", problem: "Microfinance institutions track loans and repayments manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Savings Group (Chama) Platform", problem: "Savings groups lack a transparent ledger for contributions.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Online Bill Payment Portal", problem: "Users queue to pay utility bills in person.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Forex Trading Dashboard", problem: "Retail traders lack an accessible platform to track forex positions.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Investment Portfolio Tracker", problem: "Investors struggle to track multiple asset classes in one place.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "P2P Lending Platform", problem: "Borrowers and lenders lack a trusted peer-to-peer matching system.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "POS with Inventory and Sales", problem: "Small retailers need an integrated point-of-sale and stock system.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Invoice Financing Portal", problem: "SMEs need working capital by selling unpaid invoices.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Insurance Claims Automation", problem: "Manual claim processing delays payouts to policyholders.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Receipts Management", problem: "Businesses lose paper receipts needed for tax filing.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Payroll with Tax Automation", problem: "Manual tax deductions cause compliance issues for SMEs.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Online Escrow Service", problem: "Buyers and sellers need a trusted middleman for online trades.", stack: ["PHP","MySQL","Laravel","Stripe API"], category: "Web based", fintech: true },
+        { title: "Bank Account Reconciliation Tool", problem: "Accountants manually match bank statements with ledgers.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Cryptocurrency Price Tracker", problem: "Users want a simple dashboard for crypto market data.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Merchant Payment Gateway", problem: "Local merchants need an affordable way to accept card payments.", stack: ["PHP","MySQL","Laravel","Stripe API"], category: "Web based", fintech: true },
+        { title: "Digital Chama Ledger", problem: "Informal savings groups lack digitized record-keeping.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Sacco Management System", problem: "Saccos manage member savings and loans manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Prepaid Meter Voucher System", problem: "Utility customers need online voucher purchase and top-up.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Expense Approval Workflow", problem: "Organizations need structured expense approval chains.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Cash Flow Forecasting Tool", problem: "SMEs struggle to predict cash shortages and surpluses.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Digital Asset Registry", problem: "Businesses need a registry of digital assets and their value.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Bank Teller Queue System", problem: "Bank customers waste time waiting in queues.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Insurance Premium Calculator", problem: "Customers want instant premium quotes without visiting offices.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Mobile Money Reconciliation", problem: "Telecom agents manually reconcile transactions with statements.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Loan Application Portal", problem: "Borrowers face long waits for loan approval decisions.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Online Teller Banking Portal", problem: "Customers need internet banking without visiting branches.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Savings Goal Planner", problem: "Users need visual tools to plan and track savings goals.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Financial Education Hub", problem: "Young adults lack accessible financial literacy resources.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Budget Planner", problem: "Households need an easy way to plan monthly budgets.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Treasury Management System", problem: "Corporates struggle to manage cash and investments across accounts.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Insurance Policy Renewal Portal", problem: "Policyholders forget renewal dates and lose coverage.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Credit Scoring Tool", problem: "Lenders lack data-driven credit scores for unbanked customers.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "E-Wallet Top-Up Portal", problem: "Users need a simple way to top up e-wallets online.", stack: ["PHP","MySQL","Bootstrap","Stripe API"], category: "Web based", fintech: true },
+        { title: "Bill Splitting App Backend", problem: "Friends need fair splitting of group bills with payments.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Corporate Expense Tracker", problem: "Companies struggle to track employee expenses in real time.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Will and Estate Portal", problem: "Families need a secure way to manage digital assets after death.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Stock Trading Simulator", problem: "Beginners need risk-free practice in stock trading.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Bank Loan Calculator with Amortization", problem: "Borrowers need clarity on loan repayment schedules.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Mobile Insurance Claims App", problem: "Policyholders need to file claims quickly from their phones.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Gold Investment Platform", problem: "Retail investors want affordable access to gold investments.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Invoice Generator and Tracker", problem: "Freelancers need a simple invoicing tool with payment tracking.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Bank Queue Display System", problem: "Banks need digital queue displays to manage customer flow.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Mobile Wallet QR Payments", problem: "Merchants need QR-based payments without card terminals.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Sacco Loan Tracker", problem: "Saccos manually track member loan repayments and defaults.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Penny Stock Trader", problem: "Small investors want to trade penny stocks affordably.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Insurance Broker CRM", problem: "Brokers manage client policies and renewals in scattered files.", stack: ["PHP","MySQL","Laravel","JavaScript"], category: "Web based", fintech: true },
+        { title: "Automated Bank Reconciliation", problem: "Finance teams spend hours matching bank statements manually.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Mobile Money Agent Portal", problem: "Agents need a dashboard for float and transaction management.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Tontine Platform", problem: "Rotating savings groups need transparent digital ledgers.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Online Insurance Marketplace", problem: "Consumers struggle to compare insurance policies from different providers.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Bank Customer Onboarding Portal", problem: "Opening a bank account requires multiple physical visits.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "P2P Currency Exchange", problem: "Travelers lose money on poor exchange rates at bureaus.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Receipts for Merchants", problem: "Merchants need paperless receipts for customers and tax.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "SME Cash Management Dashboard", problem: "SMEs lack visibility into daily cash inflow and outflow.", stack: ["PHP","MySQL","Bootstrap","Chart.js"], category: "Web based", fintech: true },
+        { title: "Automated Tax Filing System", problem: "Small businesses find tax filing complex and time-consuming.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Asset Tracking for SMEs", problem: "SMEs lack records of equipment and asset depreciation.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Point of Sale with M-Pesa Integration", problem: "Retailers need to reconcile cash and mobile money sales.", stack: ["PHP","MySQL","Bootstrap","M-Pesa API"], category: "Web based", fintech: true },
+        { title: "Digital Loan Repayment Tracker", problem: "Borrowers forget repayment schedules and incur penalties.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Bank Fraud Alert System", problem: "Banks need real-time alerts for suspicious transactions.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Digital Insurance Claims Tracker", problem: "Claimants lack visibility into claim processing status.", stack: ["PHP","MySQL","Bootstrap","JavaScript"], category: "Web based", fintech: true },
+        { title: "Mobile Banking Chatbot", problem: "Bank customers wait on hold for simple balance inquiries.", stack: ["PHP","MySQL","Bootstrap","Dialogflow"], category: "Web based", fintech: true },
+
+        // ==================== 81-160: Python ====================
+        { title: "AI Chatbot for Student Enquiries", problem: "Administrative staff spend too much time answering repetitive questions.", stack: ["Python","Flask","NLP","SQLite"], category: "AI based" },
+        { title: "Crop Disease Detection using ML", problem: "Farmers struggle to identify plant diseases early, leading to crop loss.", stack: ["Python","TensorFlow","OpenCV","Keras"], category: "Machine Learning" },
+        { title: "Sentiment Analysis of Customer Reviews", problem: "Businesses cannot manually process thousands of reviews.", stack: ["Python","NLTK","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Fake News Detection using NLP", problem: "Misinformation spreads rapidly on social media, harming public trust.", stack: ["Python","scikit-learn","NLTK","Flask"], category: "Machine Learning" },
+        { title: "Music Recommendation System", problem: "Users are overwhelmed by large music libraries.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Sign Language Translator", problem: "Deaf individuals face communication barriers with non-signers.", stack: ["Python","TensorFlow","OpenCV","Keras"], category: "AI based" },
+        { title: "Heart Disease Prediction System", problem: "Early detection of heart disease requires specialist analysis.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Plagiarism Checker Tool", problem: "Educators struggle to verify originality of student submissions.", stack: ["Python","NLTK","Cosine Similarity","Flask"], category: "Machine Learning" },
+        { title: "Credit Card Fraud Detection", problem: "Banks lose millions to fraudulent transactions.", stack: ["Python","scikit-learn","Pandas","Jupyter"], category: "Machine Learning" },
+        { title: "Speech-to-Text Transcription App", problem: "Manual transcription of meetings and lectures is time-consuming.", stack: ["Python","SpeechRecognition","Whisper","Tkinter"], category: "AI based" },
+        { title: "Recommendation System for E-Learning", problem: "Students are overwhelmed by course choices.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Chatbot for Mental Health Support", problem: "Students hesitate to seek mental health help due to stigma.", stack: ["Python","Rasa","NLP","Firebase"], category: "AI based" },
+        { title: "Student Performance Prediction", problem: "Teachers cannot identify struggling students early enough.", stack: ["Python","Pandas","scikit-learn","Matplotlib"], category: "Machine Learning" },
+        { title: "Fake Currency Detection", problem: "Counterfeit notes damage economies and hurt small businesses.", stack: ["Python","OpenCV","TensorFlow","Keras"], category: "Machine Learning" },
+        { title: "Resume Screening Bot", problem: "Recruiters spend hours manually filtering job applications.", stack: ["Python","NLTK","scikit-learn","Flask"], category: "AI based" },
+        { title: "Diabetes Prediction System", problem: "Many people are unaware of their diabetes risk until complications.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning" },
+        { title: "Spam Email Classifier", problem: "Users waste time sorting through spam emails daily.", stack: ["Python","scikit-learn","NLTK","Flask"], category: "Machine Learning" },
+        { title: "Image Caption Generator", problem: "Automated image descriptions are needed for accessibility.", stack: ["Python","TensorFlow","Keras","CNN"], category: "AI based" },
+        { title: "Movie Recommendation Engine", problem: "Streaming users spend more time browsing than watching.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Customer Churn Prediction", problem: "Businesses lose revenue by not identifying at-risk customers.", stack: ["Python","Pandas","scikit-learn","Jupyter"], category: "Machine Learning" },
+        { title: "Virtual Personal Assistant", problem: "Users need hands-free help with scheduling and reminders.", stack: ["Python","SpeechRecognition","pyttsx3","Flask"], category: "AI based" },
+        { title: "Loan Default Prediction", problem: "Microfinance institutions cannot accurately assess borrower risk.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning" },
+        { title: "Language Translation Chatbot", problem: "Users need quick translation without leaving their chat app.", stack: ["Python","Transformers","Hugging Face","Flask"], category: "AI based" },
+        { title: "Sales Forecasting for Retail", problem: "Retailers struggle to predict demand causing overstock.", stack: ["Python","Pandas","Prophet","Matplotlib"], category: "Machine Learning" },
+        { title: "Facial Emotion Recognition", problem: "Customer feedback analysis misses non-verbal emotional cues.", stack: ["Python","OpenCV","TensorFlow","Keras"], category: "AI based" },
+        { title: "Stock Price Prediction", problem: "Investors lack accessible tools to forecast market trends.", stack: ["Python","Pandas","LSTM","TensorFlow"], category: "Machine Learning" },
+        { title: "Document Summarizer", problem: "Professionals waste hours reading lengthy reports.", stack: ["Python","Transformers","NLTK","Flask"], category: "AI based" },
+        { title: "Customer Segmentation Analysis", problem: "Businesses treat all customers alike, reducing marketing effectiveness.", stack: ["Python","Pandas","scikit-learn","Matplotlib"], category: "Machine Learning" },
+        { title: "Handwritten Digit Recognition", problem: "Automated processing of handwritten forms is needed in banking.", stack: ["Python","TensorFlow","Keras","MNIST"], category: "Machine Learning" },
+        { title: "News Category Classifier", problem: "Users want personalized news feeds based on interests.", stack: ["Python","scikit-learn","NLTK","Flask"], category: "Machine Learning" },
+        { title: "Product Review Sentiment Dashboard", problem: "Brands need real-time insights from customer feedback.", stack: ["Python","Streamlit","NLTK","Pandas"], category: "Machine Learning" },
+        { title: "Breast Cancer Detection", problem: "Early diagnosis of breast cancer significantly improves survival.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning" },
+        { title: "Expense Tracker with Data Visualization", problem: "Individuals struggle to track spending and identify savings.", stack: ["Python","Pandas","Matplotlib","Streamlit"], category: "Machine Learning" },
+        { title: "Weather Data Analysis Dashboard", problem: "Farmers need historical weather insights for planning.", stack: ["Python","Pandas","Plotly","Streamlit"], category: "Machine Learning" },
+        { title: "Titanic Survival Predictor", problem: "Students need real-world examples of classification models.", stack: ["Python","Pandas","scikit-learn","Jupyter"], category: "Machine Learning" },
+        { title: "House Price Prediction", problem: "Buyers and sellers struggle to estimate fair property prices.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Human Activity Recognition", problem: "Fitness trackers need accurate activity classification.", stack: ["Python","TensorFlow","Keras","Pandas"], category: "Machine Learning" },
+        { title: "Speech Emotion Recognition", problem: "Call centers want to detect customer frustration from voice.", stack: ["Python","Librosa","scikit-learn","Flask"], category: "AI based" },
+        { title: "Face Mask Detection System", problem: "Public places need automated mask compliance checks.", stack: ["Python","OpenCV","TensorFlow","Keras"], category: "Machine Learning" },
+        { title: "Plant Leaf Classification", problem: "Botanists need automated plant species identification.", stack: ["Python","TensorFlow","Keras","Flask"], category: "Machine Learning" },
+        { title: "Fraud Detection in Insurance", problem: "Insurance companies lose money to fraudulent claims.", stack: ["Python","Pandas","scikit-learn","Jupyter"], category: "Machine Learning" },
+        { title: "Language Detection API", problem: "Apps need to detect user language for localization.", stack: ["Python","scikit-learn","Flask","NLP"], category: "Machine Learning" },
+        { title: "Movie Review Sentiment Analyzer", problem: "Users want quick summaries of movie review sentiment.", stack: ["Python","NLTK","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Employee Attrition Prediction", problem: "HR teams want to predict which employees may leave.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning" },
+        { title: "Crop Yield Prediction", problem: "Farmers need data-driven yield estimates for planning.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning" },
+        { title: "Traffic Sign Recognition", problem: "Self-driving systems need to identify road signs accurately.", stack: ["Python","OpenCV","TensorFlow","Keras"], category: "Machine Learning" },
+        { title: "Text Summarization Tool", problem: "Users need concise summaries of long articles.", stack: ["Python","Transformers","NLTK","Flask"], category: "AI based" },
+        { title: "Email Spam Filter with GUI", problem: "Users want a simple desktop tool to filter spam.", stack: ["Python","Tkinter","scikit-learn","NLTK"], category: "Machine Learning" },
+        { title: "Student Grade Predictor", problem: "Schools want to predict student performance early.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning" },
+        { title: "Algorithmic Trading Bot", problem: "Retail traders cannot execute strategies 24/7 manually.", stack: ["Python","Pandas","Alpaca API","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Credit Risk Assessment Model", problem: "Lenders need data-driven credit scoring for loan applicants.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Fraud Detection in Mobile Money", problem: "Telecoms lose revenue to SIM-swap and wallet fraud.", stack: ["Python","scikit-learn","Pandas","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Loan Interest Rate Optimizer", problem: "Banks struggle to price loans competitively and profitably.", stack: ["Python","Pandas","scipy","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Stock Market Sentiment Analyzer", problem: "Traders need to gauge market sentiment from news and social media.", stack: ["Python","NLTK","Transformers","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Portfolio Risk Analyzer", problem: "Investors need to understand risk exposure across assets.", stack: ["Python","Pandas","NumPy","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Insurance Claim Fraud Detector", problem: "Insurers lose money to exaggerated or fake claims.", stack: ["Python","scikit-learn","Pandas","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Mobile Money Transaction Classifier", problem: "Analysts need to categorize mobile money transactions automatically.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Loan Default Early Warning System", problem: "Lenders need early warnings of borrowers likely to default.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Cryptocurrency Price Predictor", problem: "Traders want data-driven crypto price forecasts.", stack: ["Python","Pandas","LSTM","TensorFlow"], category: "Machine Learning", fintech: true },
+        { title: "Bank Customer Churn Predictor", problem: "Banks lose deposits when customers switch silently.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Expense Categorization Bot", problem: "Users need automated categorization of transactions.", stack: ["Python","NLTK","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Digital Wallet Fraud Detector", problem: "Wallet providers need real-time fraud detection.", stack: ["Python","scikit-learn","Pandas","FastAPI"], category: "Machine Learning", fintech: true },
+        { title: "Automated Invoice Matching", problem: "Accounts payable teams match invoices manually.", stack: ["Python","Pandas","OpenCV","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Credit Card Default Predictor", problem: "Banks need to predict which customers may default.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Savings Recommendation Engine", problem: "Banks want to recommend savings products to customers.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "AML Transaction Monitor", problem: "Banks need automated anti-money laundering checks.", stack: ["Python","scikit-learn","Pandas","FastAPI"], category: "Machine Learning", fintech: true },
+        { title: "Insurance Premium Pricing Model", problem: "Insurers need dynamic pricing based on risk.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Microfinance Repayment Predictor", problem: "Microfinance institutions need to predict repayment likelihood.", stack: ["Python","Pandas","scikit-learn","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Personal Finance Chatbot", problem: "Users need conversational help managing their money.", stack: ["Python","Rasa","NLP","SQLite"], category: "AI based", fintech: true },
+        { title: "Financial Statement Analyzer", problem: "Analysts waste hours extracting data from PDF financials.", stack: ["Python","Pandas","OpenCV","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Peer-to-Peer Loan Risk Scorer", problem: "P2P platforms need automated borrower risk scoring.", stack: ["Python","Pandas","scikit-learn","FastAPI"], category: "Machine Learning", fintech: true },
+        { title: "Stock Market Anomaly Detector", problem: "Traders need alerts for unusual market movements.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Mobile Banking Fraud Alert Bot", problem: "Customers need real-time alerts for suspicious activity.", stack: ["Python","scikit-learn","Flask","Twilio API"], category: "Machine Learning", fintech: true },
+        { title: "Digital Lending Decision Engine", problem: "Lenders need fast, consistent loan decisions.", stack: ["Python","Pandas","scikit-learn","FastAPI"], category: "Machine Learning", fintech: true },
+        { title: "Bank Statement Parser", problem: "Loan officers manually extract data from bank statements.", stack: ["Python","Pandas","OpenCV","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Investment Robo-Advisor", problem: "Small investors lack affordable portfolio management.", stack: ["Python","Pandas","NumPy","Flask"], category: "Machine Learning", fintech: true },
+        { title: "Insurance Claim Amount Predictor", problem: "Insurers need estimates for claim payouts.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Digital Wallet Spending Insights", problem: "Users want automated insights on spending habits.", stack: ["Python","Pandas","Matplotlib","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Bank Branch Traffic Predictor", problem: "Banks want to predict branch footfall for staffing.", stack: ["Python","Pandas","scikit-learn","Streamlit"], category: "Machine Learning", fintech: true },
+        { title: "Loan Collection Prioritizer", problem: "Collection agents need to prioritize high-risk accounts.", stack: ["Python","Pandas","scikit-learn","FastAPI"], category: "Machine Learning", fintech: true },
+        { title: "Insurance Fraud Pattern Detector", problem: "Insurers need automated detection of fraud patterns.", stack: ["Python","scikit-learn","Pandas","Flask"], category: "Machine Learning", fintech: true },
+
+        // ==================== 161-210: React / Node.js ====================
+        { title: "E-Commerce Platform for Local Artisans", problem: "Local craftspeople have no online presence to sell products.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Online Learning Management System", problem: "Schools lack a centralized platform for materials and tests.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Real Estate Listing Portal", problem: "Property seekers lack a centralized platform to compare listings.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Resume Builder Web App", problem: "Job seekers lack professional templates for crafting resumes.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Travel Itinerary Planner", problem: "Tourists struggle to plan multi-day trips efficiently.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Freelancing Marketplace", problem: "Local freelancers lack a dedicated platform to find clients.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based" },
+        { title: "Social Media Dashboard", problem: "Businesses struggle to manage multiple social accounts.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Task Management App", problem: "Teams need a Kanban-style board to track tasks.", stack: ["React","Node.js","MongoDB","Socket.io"], category: "Web based" },
+        { title: "Event Booking Platform", problem: "Event organizers need online ticketing and attendee management.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Recipe Sharing Community", problem: "Home cooks want to share and discover recipes online.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Blog CMS Platform", problem: "Writers need a simple platform to publish and manage blogs.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Chat Application with Rooms", problem: "Teams need real-time group communication tools.", stack: ["React","Node.js","Socket.io","MongoDB"], category: "Web based" },
+        { title: "Expense Splitting App", problem: "Friends struggle to track shared expenses fairly.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "URL Shortener Service", problem: "Long URLs are hard to share and track.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Portfolio Builder", problem: "Developers need quick portfolio sites without coding.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Movie Database App", problem: "Users want to search and save movie information.", stack: ["React","Node.js","Express","TMDB API"], category: "Web based" },
+        { title: "Weather Dashboard App", problem: "Users want personalized weather forecasts in one place.", stack: ["React","Node.js","OpenWeather API","Express"], category: "Web based" },
+        { title: "E-Library Management System", problem: "Libraries need digital book lending and cataloguing.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Online Polling System", problem: "Groups need quick ways to create and share polls.", stack: ["React","Node.js","MongoDB","Socket.io"], category: "Web based" },
+        { title: "Customer Support Ticketing", problem: "Businesses need organized systems to track support requests.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Food Ordering Website", problem: "Restaurants need online menus and ordering.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Fitness Tracking Dashboard", problem: "Users want to visualize their workout progress.", stack: ["React","Node.js","MongoDB","Chart.js"], category: "Web based" },
+        { title: "Job Board Website", problem: "Companies and candidates need a local job matching platform.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Music Streaming Web App", problem: "Users want curated playlists and streaming without ads.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Note Taking App", problem: "Users need a cloud-synced note-taking solution.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Photo Gallery App", problem: "Photographers need a platform to showcase albums online.", stack: ["React","Node.js","MongoDB","Cloudinary"], category: "Web based" },
+        { title: "Online Survey Builder", problem: "Researchers need quick tools to create and share surveys.", stack: ["React","Node.js","Express","MongoDB"], category: "Web based" },
+        { title: "Booking Calendar App", problem: "Service providers need online appointment scheduling.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Chatbot UI with Backend", problem: "Businesses want custom chat widgets on their websites.", stack: ["React","Node.js","Express","Dialogflow"], category: "Web based" },
+        { title: "E-Wallet Interface", problem: "Users need a clean interface to manage digital money.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based", fintech: true },
+        { title: "Learning Flashcards App", problem: "Students need spaced-repetition tools for studying.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Personal Blog with Admin", problem: "Bloggers want a self-hosted blogging platform.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based" },
+        { title: "Video Sharing Platform", problem: "Users want a niche platform to share educational videos.", stack: ["React","Node.js","MongoDB","Cloudinary"], category: "Web based" },
+        { title: "Online Code Editor", problem: "Developers need a browser-based code playground.", stack: ["React","Node.js","Express","Docker"], category: "Web based" },
+        { title: "Inventory Dashboard", problem: "Warehouses need real-time stock level visualization.", stack: ["React","Node.js","MongoDB","Chart.js"], category: "Web based" },
+        { title: "Crypto Portfolio Tracker", problem: "Investors need a unified view of crypto holdings.", stack: ["React","Node.js","MongoDB","CoinGecko API"], category: "Web based", fintech: true },
+        { title: "Stock Trading Dashboard", problem: "Retail traders need real-time stock charts and order entry.", stack: ["React","Node.js","Express","Alpha Vantage API"], category: "Web based", fintech: true },
+        { title: "Personal Finance Dashboard", problem: "Users lack a single view of income, expenses, and savings.", stack: ["React","Node.js","MongoDB","Chart.js"], category: "Web based", fintech: true },
+        { title: "Invoice Management App", problem: "Freelancers need to create and track invoices easily.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based", fintech: true },
+        { title: "P2P Payment App", problem: "Friends need a simple way to send money instantly.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based", fintech: true },
+        { title: "Expense Splitting with Payments", problem: "Groups need to split bills and settle via mobile money.", stack: ["React","Node.js","MongoDB","M-Pesa API"], category: "Web based", fintech: true },
+        { title: "Savings Goal Tracker", problem: "Users need visual motivation to save regularly.", stack: ["React","Node.js","MongoDB","Chart.js"], category: "Web based", fintech: true },
+        { title: "Investment Calculator", problem: "Investors want to compare returns across asset classes.", stack: ["React","Node.js","Express","Chart.js"], category: "Web based", fintech: true },
+        { title: "Crowdfunding Platform", problem: "Startups need a platform to raise funds from the public.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based", fintech: true },
+        { title: "Insurance Comparison Tool", problem: "Consumers struggle to compare insurance products.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based", fintech: true },
+        { title: "Digital Wallet Dashboard", problem: "Users need a dashboard for wallet balance and history.", stack: ["React","Node.js","MongoDB","Stripe"], category: "Web based", fintech: true },
+        { title: "Loan Comparison Platform", problem: "Borrowers need to compare loan offers from multiple lenders.", stack: ["React","Node.js","MongoDB","Express"], category: "Web based", fintech: true },
+        { title: "Bank Queue Management UI", problem: "Bank customers need to book queue slots online.", stack: ["React","Node.js","MongoDB","Socket.io"], category: "Web based", fintech: true },
+        { title: "Digital Receipt Vault", problem: "Users need to store and organize digital receipts.", stack: ["React","Node.js","MongoDB","Cloudinary"], category: "Web based", fintech: true },
+        { title: "Mobile Money Merchant Dashboard", problem: "Merchants need real-time sales and float tracking.", stack: ["React","Node.js","MongoDB","M-Pesa API"], category: "Web based", fintech: true },
+
+        // ==================== 211-245: Flutter / Mobile Apps ====================
+        { title: "Smart Attendance using QR Code", problem: "Paper-based attendance is time-consuming and easy to manipulate.", stack: ["Flutter","Firebase","QR","Dart"], category: "App" },
+        { title: "Crime Reporting Mobile App", problem: "Citizens lack a quick, anonymous way to report incidents.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Mobile Health Tracker", problem: "Patients forget medication schedules and miss vital health logs.", stack: ["Flutter","Dart","SQLite","Firebase"], category: "App" },
+        { title: "Fleet Management with GPS", problem: "Transport companies lack real-time visibility of vehicles.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "School Bus Tracking System", problem: "Parents worry about their children's safety during commutes.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Restaurant Ordering App", problem: "Restaurants lose orders and slow down during peak hours.", stack: ["Flutter","Firebase","Cloud Functions","Dart"], category: "App" },
+        { title: "Car Parking Booking App", problem: "Urban drivers circle blocks searching for available parking.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Food Delivery App", problem: "Local restaurants lack delivery infrastructure.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Personal Fitness Tracker App", problem: "Users lack motivation and tracking for daily exercise.", stack: ["Flutter","SQLite","Firebase","Dart"], category: "App" },
+        { title: "Tourism Guide App", problem: "Tourists lack personalized information about local attractions.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Recipe Sharing App", problem: "Home cooks lack a platform to share and discover recipes.", stack: ["Flutter","Firebase","Dart","Cloud Storage"], category: "App" },
+        { title: "Job Portal App", problem: "Job seekers and employers lack a local matching platform.", stack: ["Flutter","Firebase","Dart","Cloud Functions"], category: "App" },
+        { title: "Carpooling App", problem: "Commuters travel alone, increasing traffic and pollution.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Recipe Recommendation App", problem: "Users want recipes based on ingredients they have.", stack: ["Flutter","Firebase","Dart","Cloud Functions"], category: "App" },
+        { title: "Fitness Challenge App", problem: "Users lack social motivation to maintain exercise habits.", stack: ["Flutter","Firebase","Dart","Cloud"], category: "App" },
+        { title: "Expense Tracker Mobile App", problem: "Users forget to record daily expenses and overspend.", stack: ["Flutter","SQLite","Dart","Firebase"], category: "App", fintech: true },
+        { title: "Habit Tracker App", problem: "Users struggle to build and maintain daily habits.", stack: ["Flutter","SQLite","Dart","Firebase"], category: "App" },
+        { title: "Language Learning App", problem: "Learners need bite-sized daily practice with flashcards.", stack: ["Flutter","Firebase","Dart","REST API"], category: "App" },
+        { title: "Meditation and Sleep App", problem: "Users need guided relaxation and sleep sounds.", stack: ["Flutter","Dart","Firebase","Audio Player"], category: "App" },
+        { title: "Grocery Shopping List App", problem: "Shoppers forget items and overspend at the store.", stack: ["Flutter","SQLite","Dart","Firebase"], category: "App" },
+        { title: "Local Events Finder App", problem: "People miss out on nearby events due to poor advertising.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Pregnancy Tracker App", problem: "Expectant mothers need weekly guidance and reminders.", stack: ["Flutter","Firebase","Dart","SQLite"], category: "App" },
+        { title: "Pet Care Reminder App", problem: "Pet owners forget vaccination and feeding schedules.", stack: ["Flutter","Firebase","Dart","SQLite"], category: "App" },
+        { title: "Plant Identifier App", problem: "Gardeners struggle to identify plants and care needs.", stack: ["Flutter","TensorFlow Lite","Dart","Firebase"], category: "App" },
+        { title: "Local Handyman Booking App", problem: "Finding trusted local repair services is difficult.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Student Planner App", problem: "Students miss deadlines without a unified planner.", stack: ["Flutter","SQLite","Firebase","Dart"], category: "App" },
+        { title: "Savings Goal Tracker App", problem: "Users lack visual motivation to save money regularly.", stack: ["Flutter","Firebase","Dart","Charts"], category: "App", fintech: true },
+        { title: "Water Intake Reminder App", problem: "Users forget to drink enough water daily.", stack: ["Flutter","SQLite","Dart","Notifications"], category: "App" },
+        { title: "Mental Wellness Journal", problem: "Users need a private space to log moods and thoughts.", stack: ["Flutter","SQLite","Firebase","Dart"], category: "App" },
+        { title: "Public Transport Tracker", problem: "Commuters don't know real-time bus locations.", stack: ["Flutter","Firebase","Google Maps","Dart"], category: "App" },
+        { title: "Mobile Banking App", problem: "Customers want basic banking from their phones.", stack: ["Flutter","Firebase","Dart","REST API"], category: "App", fintech: true },
+        { title: "Bill Payment App", problem: "Users queue to pay utility bills in person.", stack: ["Flutter","Firebase","Dart","M-Pesa API"], category: "App", fintech: true },
+        { title: "Digital Wallet App", problem: "Users need a simple app for mobile money management.", stack: ["Flutter","Firebase","Dart","Stripe API"], category: "App", fintech: true },
+        { title: "Investment Tracker App", problem: "Investors want mobile access to portfolio performance.", stack: ["Flutter","Firebase","Dart","Charts"], category: "App", fintech: true },
+        { title: "Loan Application App", problem: "Borrowers want to apply for loans without branch visits.", stack: ["Flutter","Firebase","Dart","REST API"], category: "App", fintech: true },
+
+        // ==================== 246-265: Arduino / Hardware ====================
+        { title: "IoT-Based Smart Irrigation System", problem: "Farmers overwater crops, wasting water and energy.", stack: ["Arduino","C++","ESP8266","Soil Sensor"], category: "Hardware based" },
+        { title: "Library Book Tracking with RFID", problem: "Manual book checkout and inventory are slow.", stack: ["Arduino","C++","RFID","LCD"], category: "Hardware based" },
+        { title: "Smart Energy Meter with App", problem: "Households cannot monitor real-time electricity usage.", stack: ["ESP32","Arduino","Blynk","C++"], category: "Hardware based" },
+        { title: "Smart Door Lock with Face Recognition", problem: "Key-based locks are easily compromised.", stack: ["Raspberry Pi","Python","OpenCV","Face Recognition"], category: "Hardware based" },
+        { title: "Smart Parking System", problem: "Drivers waste time searching for parking spaces.", stack: ["Arduino","Ultrasonic Sensor","ESP8266","C++"], category: "Hardware based" },
+        { title: "Automated Greenhouse Monitoring", problem: "Greenhouse farmers cannot maintain optimal conditions manually.", stack: ["Arduino","DHT22","ESP8266","ThingSpeak"], category: "Hardware based" },
+        { title: "Smart Helmet for Coal Miners", problem: "Miners face hazardous conditions without real-time monitoring.", stack: ["Arduino","Gas Sensor","GSM","C++"], category: "Hardware based" },
+        { title: "Smart Waste Bin with Fill Sensor", problem: "Municipal waste collection is inefficient.", stack: ["Arduino","Ultrasonic Sensor","ESP8266","C++"], category: "Hardware based" },
+        { title: "Automatic Street Light System", problem: "Street lights remain on during daylight, wasting electricity.", stack: ["Arduino","LDR","Relay","C++"], category: "Hardware based" },
+        { title: "Smart Mirror with Weather Display", problem: "Users waste time checking phones for daily weather.", stack: ["Raspberry Pi","Python","API","HTML/CSS"], category: "Hardware based" },
+        { title: "Soil Moisture Monitoring System", problem: "Farmers cannot tell when soil is too dry or wet.", stack: ["ESP32","Soil Sensor","Blynk","C++"], category: "Hardware based" },
+        { title: "Smart Water Tank Level Indicator", problem: "Households overflow tanks or run dry without warning.", stack: ["Arduino","Ultrasonic Sensor","LCD","C++"], category: "Hardware based" },
+        { title: "Gas Leakage Detection System", problem: "Gas leaks in homes can cause explosions if undetected.", stack: ["Arduino","MQ2 Sensor","Buzzer","GSM"], category: "Hardware based" },
+        { title: "Air Quality Monitoring Station", problem: "Urban residents are unaware of pollution levels.", stack: ["ESP32","MQ135 Sensor","ThingSpeak","C++"], category: "Hardware based" },
+        { title: "Automatic Irrigation with Weather API", problem: "Farmers water crops even when rain is forecast.", stack: ["Raspberry Pi","Python","OpenWeather API","Relay"], category: "Hardware based" },
+        { title: "Smart Home Automation", problem: "Homeowners cannot control appliances remotely.", stack: ["ESP8266","Arduino","Blynk","C++"], category: "Hardware based" },
+        { title: "Blind Stick with Obstacle Detection", problem: "Visually impaired pedestrians face collision risks.", stack: ["Arduino","Ultrasonic Sensor","Buzzer","C++"], category: "Hardware based" },
+        { title: "Home Security Alarm System", problem: "Homes are vulnerable to break-ins without monitoring.", stack: ["Arduino","PIR Sensor","Buzzer","GSM"], category: "Hardware based" },
+        { title: "Smart Fan with Temperature Control", problem: "Fans run at full speed regardless of room temperature.", stack: ["Arduino","DHT11","Relay","C++"], category: "Hardware based" },
+        { title: "Automatic Door Opener with Motion", problem: "Manual doors cause hygiene issues in hospitals.", stack: ["Arduino","PIR Sensor","Servo","C++"], category: "Hardware based" },
+        { title: "Smart Electricity Prepaid Meter", problem: "Utility customers need real-time prepaid balance tracking.", stack: ["ESP32","Arduino","Blynk","C++"], category: "Hardware based", fintech: true },
+
+        // ==================== 266-280: Robotics / AI / ML ====================
+        { title: "Robotic Arm for Pick-and-Place", problem: "Repetitive assembly line tasks cause worker fatigue.", stack: ["Arduino","C++","Servo Motors","3D Printing"], category: "Robotics" },
+        { title: "Automated Plant Watering Robot", problem: "Potted plants dry out when owners forget to water.", stack: ["Arduino","C++","Water Pump","Soil Sensor"], category: "Robotics" },
+        { title: "Traffic Light Control using RL", problem: "Fixed-time traffic lights cause unnecessary congestion.", stack: ["Python","PyTorch","SUMO","OpenAI Gym"], category: "AI based" },
+        { title: "Obstacle Avoiding Robot", problem: "Robots in warehouses collide with objects.", stack: ["Arduino","C++","Ultrasonic Sensor","Motor Driver"], category: "Robotics" },
+        { title: "Line Following Robot", problem: "Manual material transport in factories is slow.", stack: ["Arduino","IR Sensors","Motor Driver","C++"], category: "Robotics" },
+        { title: "Fire Fighting Robot", problem: "Human firefighters face extreme danger in burning buildings.", stack: ["Arduino","Flame Sensor","Water Pump","C++"], category: "Robotics" },
+        { title: "Self-Driving Toy Car", problem: "Autonomous navigation concepts need affordable prototypes.", stack: ["Raspberry Pi","Python","OpenCV","Ultrasonic"], category: "Robotics" },
+        { title: "Warehouse Inventory Robot", problem: "Manual inventory counting in warehouses is slow.", stack: ["Arduino","RFID","Motor Driver","C++"], category: "Robotics" },
+        { title: "Voice Controlled Wheelchair", problem: "Physically disabled users have limited mobility options.", stack: ["Arduino","Speech Module","Motor Driver","C++"], category: "Robotics" },
+        { title: "Line Following Delivery Robot", problem: "Indoor delivery in hospitals needs automation.", stack: ["Arduino","IR Sensors","Motor Driver","C++"], category: "Robotics" },
+        { title: "Robotic Vacuum Cleaner", problem: "Manual floor cleaning is repetitive and time-consuming.", stack: ["Arduino","Ultrasonic Sensor","Motor Driver","C++"], category: "Robotics" },
+        { title: "Gesture Controlled Robotic Car", problem: "Traditional remote controls are unintuitive for robots.", stack: ["Arduino","Accelerometer","Motor Driver","C++"], category: "Robotics" },
+        { title: "Robotic Hand with Gesture Control", problem: "Prosthetic hands are expensive and hard to control.", stack: ["Arduino","Flex Sensor","Servo","C++"], category: "Robotics" },
+        { title: "Voice Controlled Robot", problem: "Robots in hazardous areas need intuitive control.", stack: ["Arduino","Speech Module","Motor Driver","C++"], category: "Robotics" },
+        { title: "Smart Cradle for Infants", problem: "Parents lose sleep monitoring crying babies at night.", stack: ["Arduino","Sound Sensor","Servo","C++"], category: "Robotics" }
+      ];
+
+      // ---------- DOM ----------
+      const tableBody = document.getElementById('tableBody');
+      const mobileBody = document.getElementById('mobileBody');
+      const searchInput = document.getElementById('searchInput');
+      const categoryFilter = document.getElementById('categoryFilter');
+      const stackFilter = document.getElementById('stackFilter');
+      const resetBtn = document.getElementById('resetFilters');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+      const emptyState = document.getElementById('emptyState');
+      const resultCount = document.getElementById('resultCount');
+
+      // ---------- helpers ----------
+      function getUniqueCategories() { return [...new Set(projects.map(p => p.category))].sort(); }
+      function getUniqueStacks() { return [...new Set(projects.flatMap(p => p.stack))].sort(); }
+
+      function catClassFor(category) {
+        switch (category) {
+          case 'Web based': return 'cat-web';
+          case 'App': return 'cat-app';
+          case 'Hardware based': return 'cat-hardware';
+          case 'AI based': return 'cat-ai';
+          case 'Machine Learning': return 'cat-ml';
+          case 'Robotics': return 'cat-robotics';
+          default: return 'cat-web';
+        }
+      }
+
+      function populateFilters() {
+        const categories = getUniqueCategories();
+        categoryFilter.innerHTML = `<option value="">All categories</option>`;
+        categories.forEach(cat => {
+          const option = document.createElement('option');
+          option.value = cat; option.textContent = cat;
+          categoryFilter.appendChild(option);
+        });
+        const stacks = getUniqueStacks();
+        stackFilter.innerHTML = `<option value="">All stacks</option>`;
+        stacks.forEach(stack => {
+          const option = document.createElement('option');
+          option.value = stack; option.textContent = stack;
+          stackFilter.appendChild(option);
+        });
+      }
+
+      function filterProjects() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        const selectedStack = stackFilter.value;
+        return projects.filter(project => {
+          const searchMatch = searchTerm === '' ||
+            project.title.toLowerCase().includes(searchTerm) ||
+            project.problem.toLowerCase().includes(searchTerm) ||
+            project.stack.some(s => s.toLowerCase().includes(searchTerm)) ||
+            project.category.toLowerCase().includes(searchTerm) ||
+            (project.fintech && 'fintech'.includes(searchTerm));
+          const categoryMatch = selectedCategory === '' || project.category === selectedCategory;
+          const stackMatch = selectedStack === '' || project.stack.includes(selectedStack);
+          return searchMatch && categoryMatch && stackMatch;
+        });
+      }
+
+      function renderProjects() {
+        const filtered = filterProjects();
+        resultCount.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = '';
+          mobileBody.innerHTML = '';
+          emptyState.classList.remove('d-none');
+          return;
+        }
+        emptyState.classList.add('d-none');
+
+        let tableHtml = '';
+        let mobileHtml = '';
+
+        filtered.forEach((project, idx) => {
+          const globalIdx = idx + 1;
+          const stackBadges = project.stack.map(s =>
+            `<span class="badge-stack">${s}</span>`
+          ).join('');
+
+          const catClass = catClassFor(project.category);
+          const catLabel = project.category;
+          const fintechTag = project.fintech ? `<span class="badge-fintech-tag">Fintech</span>` : '';
+
+          tableHtml += `
+            <tr>
+              <td><span class="row-num">${globalIdx}</span></td>
+              <td class="title-cell">${project.title}</td>
+              <td class="problem-cell"><div class="problem-text">${project.problem}</div></td>
+              <td class="stack-cell">${stackBadges}</td>
+              <td class="category-cell"><span class="badge-category ${catClass}">${catLabel}</span>${fintechTag}</td>
+            </tr>
+          `;
+
+          mobileHtml += `
+            <div class="mobile-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge-category ${catClass}">${catLabel}</span>
+                <span class="text-muted fw-semibold small">#${globalIdx}</span>
+              </div>
+              <div class="title">${project.title} ${fintechTag}</div>
+              <div class="problem"><i class="bi bi-question-circle me-1 opacity-75"></i>${project.problem}</div>
+              <div class="stack-badges">${stackBadges}</div>
+            </div>
+          `;
+        });
+
+        tableBody.innerHTML = tableHtml;
+        mobileBody.innerHTML = mobileHtml;
+      }
+
+      function resetFilters() {
+        searchInput.value = '';
+        categoryFilter.value = 'Web based';
+        stackFilter.value = '';
+        renderProjects();
+      }
+
+      function attachListeners() {
+        searchInput.addEventListener('input', renderProjects);
+        categoryFilter.addEventListener('change', renderProjects);
+        stackFilter.addEventListener('change', renderProjects);
+        resetBtn.addEventListener('click', resetFilters);
+        emptyResetBtn.addEventListener('click', resetFilters);
+      }
+
+      function init() {
+        populateFilters();
+        categoryFilter.value = 'Web based';
+        attachListeners();
+        renderProjects();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
